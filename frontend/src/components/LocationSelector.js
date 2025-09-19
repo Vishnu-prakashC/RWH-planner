@@ -120,32 +120,32 @@ const LocationSelector = ({ onLocationSelect, selectedLocation }) => {
 
   const getGroundwaterColor = (level) => {
     switch (level) {
-      case 'Shallow': return '#4caf50';
-      case 'Medium': return '#ff9800';
-      case 'Deep': return '#f44336';
+      case 'Shallow': return '#2E7D32'; // Dark green
+      case 'Medium': return '#0288D1'; // Medium blue
+      case 'Deep': return '#01579B'; // Dark blue
       default: return '#9e9e9e';
     }
   };
 
   const getSoilColor = (soil) => {
     switch (soil) {
-      case 'Sandy': return '#ffc107';
-      case 'Loamy': return '#8bc34a';
+      case 'Sandy': return '#FFB74D';
+      case 'Loamy': return '#8BC34A';
       case 'Clayey': return '#795548';
-      case 'Rocky': return '#607d8b';
-      case 'Mixed': return '#9c27b0';
+      case 'Rocky': return '#78909C';
+      case 'Mixed': return '#9E9E9E';
       default: return '#9e9e9e';
     }
   };
 
   return (
-    <Box className="step-content">
+    <Box className="step-content" sx={{ p: 2, background: 'linear-gradient(to bottom, #F5FAFF, #EAF4FF)' }}>
       <Box sx={{ textAlign: 'center', mb: 4 }}>
-        <WaterDrop sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
-        <Typography variant="h4" gutterBottom color="primary" sx={{ fontWeight: 700 }}>
+        <WaterDrop sx={{ fontSize: 48, color: '#0D47A1', mb: 2 }} />
+        <Typography variant="h4" gutterBottom sx={{ fontWeight: 700, color: '#0D47A1' }}>
           Select Your Location
         </Typography>
-        <Typography variant="h6" color="text.secondary">
+        <Typography variant="h6" sx={{ color: '#415A77' }}>
           Choose your area in Erode District for personalized analysis
         </Typography>
       </Box>
@@ -154,12 +154,13 @@ const LocationSelector = ({ onLocationSelect, selectedLocation }) => {
         severity="info" 
         sx={{ 
           mb: 3, 
-          background: 'linear-gradient(135deg, #E3F2FD 0%, #E8F5E8 100%)',
-          border: '2px solid #00ACC1'
+          background: 'linear-gradient(135deg, #E3F2FD 0%, #E1F5FE 100%)',
+          border: '2px solid #00ACC1',
+          color: '#0D47A1'
         }}
-        icon={<WaterDrop />}
+        icon={<WaterDrop sx={{ color: '#00ACC1' }} />}
       >
-        <AlertTitle>Location-Specific Analysis</AlertTitle>
+        <AlertTitle sx={{ color: '#0D47A1' }}>Location-Specific Analysis</AlertTitle>
         Each location in Erode has unique groundwater levels and soil conditions. 
         Select your area for personalized recommendations.
       </Alert>
@@ -172,11 +173,11 @@ const LocationSelector = ({ onLocationSelect, selectedLocation }) => {
         sx={{ 
           mb: 3,
           '& .MuiOutlinedInput-root': {
-            borderRadius: 3,
+            borderRadius: 2,
             backgroundColor: 'white',
             '&:hover': {
               '& .MuiOutlinedInput-notchedOutline': {
-                borderColor: 'primary.main',
+                borderColor: '#0288D1',
                 borderWidth: 2
               }
             }
@@ -185,7 +186,7 @@ const LocationSelector = ({ onLocationSelect, selectedLocation }) => {
         InputProps={{
           startAdornment: (
             <InputAdornment position="start">
-              <Search color="primary" />
+              <Search sx={{ color: '#0288D1' }} />
             </InputAdornment>
           ),
         }}
@@ -199,16 +200,16 @@ const LocationSelector = ({ onLocationSelect, selectedLocation }) => {
               elevation={selectedLocation === location.id ? 8 : 3}
               sx={{
                 background: selectedLocation === location.id 
-                  ? 'linear-gradient(135deg, #E3F2FD 0%, #E8F5E8 100%)'
+                  ? 'linear-gradient(135deg, #F5FAFF 0%, #EAF4FF 100%)'
                   : 'white',
                 border: selectedLocation === location.id 
                   ? '3px solid #00ACC1' 
                   : '2px solid #E0E0E0',
-                borderRadius: 3,
+                borderRadius: 2,
                 transition: 'all 0.3s ease',
                 '&:hover': {
-                  transform: 'translateY(-8px)',
-                  boxShadow: '0 12px 24px rgba(0, 172, 193, 0.2)',
+                  transform: 'translateY(-4px)',
+                  boxShadow: '0 8px 16px rgba(0, 172, 193, 0.2)',
                   border: '2px solid #00ACC1'
                 }
               }}
@@ -216,16 +217,16 @@ const LocationSelector = ({ onLocationSelect, selectedLocation }) => {
               <CardActionArea onClick={() => handleLocationClick(location)}>
                 <CardContent>
                   <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                    <LocationOn color="primary" sx={{ mr: 1, fontSize: 28 }} />
-                    <Typography variant="h6" component="h3" sx={{ fontWeight: 600, flex: 1 }}>
+                    <LocationOn sx={{ mr: 1, fontSize: 28, color: '#0288D1' }} />
+                    <Typography variant="h6" component="h3" sx={{ fontWeight: 600, flex: 1, color: '#01579B' }}>
                       {location.name}
                     </Typography>
                     {selectedLocation === location.id && (
-                      <CheckCircle color="success" sx={{ ml: 'auto', fontSize: 28 }} />
+                      <CheckCircle sx={{ ml: 'auto', fontSize: 28, color: '#00ACC1' }} />
                     )}
                   </Box>
                   
-                  <Typography variant="body2" color="text.secondary" sx={{ mb: 2, minHeight: 40 }}>
+                  <Typography variant="body2" sx={{ mb: 2, minHeight: 40, color: '#415A77' }}>
                     {location.description}
                   </Typography>
                   
@@ -233,16 +234,22 @@ const LocationSelector = ({ onLocationSelect, selectedLocation }) => {
                     <Chip 
                       label={location.type} 
                       size="small" 
-                      color="primary"
-                      variant="outlined"
-                      sx={{ fontWeight: 600 }}
+                      sx={{ 
+                        fontWeight: 600, 
+                        backgroundColor: '#E1F5FE', 
+                        color: '#0288D1',
+                        border: '1px solid #81D4FA'
+                      }}
                     />
                     <Chip 
                       label={`${location.population} Population`} 
                       size="small" 
-                      color="secondary"
-                      variant="outlined"
-                      sx={{ fontWeight: 600 }}
+                      sx={{ 
+                        fontWeight: 600, 
+                        backgroundColor: '#E1F5FE', 
+                        color: '#0D47A1',
+                        border: '1px solid #81D4FA'
+                      }}
                     />
                   </Box>
                   
@@ -252,9 +259,10 @@ const LocationSelector = ({ onLocationSelect, selectedLocation }) => {
                       size="small"
                       icon={<WaterDrop />}
                       sx={{ 
-                        backgroundColor: getGroundwaterColor(location.groundwater),
-                        color: 'white',
-                        fontWeight: 600
+                        backgroundColor: '#E1F5FE',
+                        color: '#0D47A1',
+                        fontWeight: 600,
+                        border: '1px solid #81D4FA'
                       }}
                     />
                     <Chip 
@@ -262,9 +270,10 @@ const LocationSelector = ({ onLocationSelect, selectedLocation }) => {
                       size="small"
                       icon={<Landscape />}
                       sx={{ 
-                        backgroundColor: getSoilColor(location.soil),
-                        color: 'white',
-                        fontWeight: 600
+                        backgroundColor: '#E1F5FE',
+                        color: '#0D47A1',
+                        fontWeight: 600,
+                        border: '1px solid #81D4FA'
                       }}
                     />
                   </Box>
@@ -277,10 +286,10 @@ const LocationSelector = ({ onLocationSelect, selectedLocation }) => {
 
       {filteredLocations.length === 0 && (
         <Box sx={{ textAlign: 'center', mt: 4 }}>
-          <Typography variant="h6" color="text.secondary">
+          <Typography variant="h6" sx={{ color: '#455A64' }}>
             No locations found matching "{searchTerm}"
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ color: '#78909C' }}>
             Try searching for towns, villages, or area types in Erode district
           </Typography>
         </Box>
@@ -289,12 +298,12 @@ const LocationSelector = ({ onLocationSelect, selectedLocation }) => {
       <Box sx={{ 
         mt: 4, 
         p: 3, 
-        background: 'linear-gradient(135deg, #E3F2FD 0%, #E8F5E8 100%)', 
-        borderRadius: 3,
-        border: '2px solid #00ACC1'
+        background: 'linear-gradient(135deg, #E1F5FE 0%, #B3E5FC 100%)', 
+        borderRadius: 2,
+        border: '2px solid #0288D1'
       }}>
-        <Typography variant="body2" color="text.secondary" align="center">
-          <WaterDrop sx={{ fontSize: 20, mr: 1, verticalAlign: 'middle' }} />
+        <Typography variant="body2" align="center" sx={{ color: '#01579B' }}>
+          <WaterDrop sx={{ fontSize: 20, mr: 1, verticalAlign: 'middle', color: '#0288D1' }} />
           <strong>Tip:</strong> Each location has been analyzed for groundwater depth and soil composition 
           to provide you with the most accurate rainwater harvesting recommendations.
         </Typography>

@@ -11,46 +11,49 @@ import Header from './components/Header';
 import LoadingAnimation from './components/LoadingAnimation';
 import './App.css';
 
+// Strict three-color palette: deep blue, light blue, aqua/teal
 const theme = createTheme({
   palette: {
     primary: {
-      // Deep water blue
-      main: '#0D47A1',
+      main: '#0D47A1', // deep blue
       light: '#42A5F5',
       dark: '#0B3C91',
     },
     secondary: {
-      // Aqua/teal accent
-      main: '#00ACC1',
+      main: '#00ACC1', // aqua/teal
       light: '#26C6DA',
       dark: '#00838F',
     },
-    success: {
-      // Fresh green
-      main: '#2E7D32',
-      light: '#66BB6A',
-      dark: '#1B5E20',
-    },
     background: {
-      default: '#E3F2FD', // light aqua background
+      default: '#F5FAFF', // soft blue-white
       paper: '#FFFFFF',
     },
+    text: {
+      primary: '#0D1B2A',
+      secondary: '#415A77'
+    }
   },
   typography: {
-    h4: {
-      fontWeight: 700,
-    },
-    h6: {
-      fontWeight: 600,
-    },
-    button: {
-      textTransform: 'none',
-      fontWeight: 600,
-    },
+    fontFamily: [
+      'Segoe UI',
+      'Roboto',
+      'Helvetica',
+      'Arial',
+      'sans-serif'
+    ].join(','),
+    h4: { fontWeight: 700 },
+    h5: { fontWeight: 600 },
+    h6: { fontWeight: 600 },
+    button: { textTransform: 'none', fontWeight: 600 },
   },
-  shape: {
-    borderRadius: 12,
-  },
+  shape: { borderRadius: 10 },
+  components: {
+    MuiPaper: {
+      styleOverrides: {
+        root: { borderRadius: 12 }
+      }
+    }
+  }
 });
 
 const steps = [
@@ -231,10 +234,10 @@ function App() {
         <Header />
         
         <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
-          <Paper elevation={3} sx={{ p: 4 }}>
+          <Paper elevation={1} sx={{ p: { xs: 2, md: 4 } }}>
             <Box sx={{ mb: 4 }}>
               <Typography variant="h4" component="h1" gutterBottom align="center" color="primary">
-                🏠 RWH-Erode: Smart Rainwater Harvesting Planner
+                RWH-Erode: Smart Rainwater Harvesting Planner
               </Typography>
               <Typography variant="h6" component="h2" gutterBottom align="center" color="text.secondary">
                 Personalized rainwater harvesting solutions for Erode district

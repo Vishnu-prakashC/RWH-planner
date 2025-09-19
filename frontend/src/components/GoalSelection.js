@@ -35,7 +35,7 @@ const GoalSelection = ({ onSubmit, onBack, selectedGoal }) => {
       subtitle: 'For City Homes & Limited Space',
       description: 'Store rainwater in tanks for daily use like washing, gardening, and non-potable needs. Perfect for urban areas with no space for ground structures.',
       icon: <Storage />,
-      color: '#0D47A1',
+      color: '#01579B', // Deep blue
       benefits: [
         'Immediate water availability',
         'Reduced water bills',
@@ -51,7 +51,7 @@ const GoalSelection = ({ onSubmit, onBack, selectedGoal }) => {
       subtitle: 'For Villages & Large Properties',
       description: 'Direct rainwater into underground pits to recharge groundwater aquifers. Increases water table levels and benefits the entire community.',
       icon: <Nature />,
-      color: '#00ACC1',
+      color: '#0288D1', // Medium blue
       benefits: [
         'Increases groundwater levels',
         'Benefits entire community',
@@ -74,18 +74,18 @@ const GoalSelection = ({ onSubmit, onBack, selectedGoal }) => {
   };
 
   return (
-    <Box className="step-content">
+    <Box className="step-content" sx={{ p: 2, background: 'linear-gradient(to bottom, #F5FAFF, #EAF4FF)' }}>
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
         <Box sx={{ textAlign: 'center', mb: 4 }}>
-          <WaterDrop sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
-          <Typography variant="h4" gutterBottom color="primary" sx={{ fontWeight: 700 }}>
+          <WaterDrop sx={{ fontSize: 48, color: '#01579B', mb: 2 }} />
+          <Typography variant="h4" gutterBottom sx={{ fontWeight: 700, color: '#01579B' }}>
             What's Your Goal?
           </Typography>
-          <Typography variant="h6" color="text.secondary">
+          <Typography variant="h6" sx={{ color: '#0277BD' }}>
             Choose your rainwater harvesting objective
           </Typography>
         </Box>
@@ -95,12 +95,13 @@ const GoalSelection = ({ onSubmit, onBack, selectedGoal }) => {
         severity="info" 
         sx={{ 
           mb: 4, 
-          background: 'linear-gradient(135deg, #E3F2FD 0%, #E8F5E8 100%)',
-          border: '2px solid #00ACC1'
+          background: 'linear-gradient(135deg, #E3F2FD 0%, #E1F5FE 100%)',
+          border: '2px solid #00ACC1',
+          color: '#0D47A1'
         }}
-        icon={<WaterDrop />}
+        icon={<WaterDrop sx={{ color: '#0288D1' }} />}
       >
-        <AlertTitle>Choose Based on Your Situation</AlertTitle>
+        <AlertTitle sx={{ color: '#01579B' }}>Choose Based on Your Situation</AlertTitle>
         Your selection will determine the type of system we recommend and the AR visualization you'll see.
       </Alert>
 
@@ -118,13 +119,13 @@ const GoalSelection = ({ onSubmit, onBack, selectedGoal }) => {
                   height: '100%',
                   border: goal === goalOption.id ? `3px solid ${goalOption.color}` : '2px solid #E0E0E0',
                   background: goal === goalOption.id 
-                    ? `linear-gradient(135deg, ${goalOption.color}15, ${goalOption.color}08)`
+                    ? `linear-gradient(135deg, ${goalOption.color}22, #FFFFFF)`
                     : 'white',
-                  borderRadius: 3,
+                  borderRadius: 2,
                   transition: 'all 0.3s ease',
                   '&:hover': {
-                    transform: 'translateY(-8px)',
-                    boxShadow: `0 12px 24px ${goalOption.color}30`,
+                    transform: 'translateY(-4px)',
+                    boxShadow: `0 8px 16px ${goalOption.color}30`,
                     border: `2px solid ${goalOption.color}`
                   }
                 }}
@@ -144,14 +145,14 @@ const GoalSelection = ({ onSubmit, onBack, selectedGoal }) => {
                         {goalOption.icon}
                       </Avatar>
                       <Box sx={{ flexGrow: 1 }}>
-                        <Typography variant="h6" color="primary" gutterBottom>
+                        <Typography variant="h6" sx={{ color: '#01579B' }} gutterBottom>
                           {goalOption.title}
                         </Typography>
                         <Chip 
                           label={goalOption.subtitle}
                           size="small"
                           sx={{ 
-                            backgroundColor: `${goalOption.color}20`,
+                            backgroundColor: `${goalOption.color}14`,
                             color: goalOption.color,
                             fontWeight: 600
                           }}
@@ -163,7 +164,7 @@ const GoalSelection = ({ onSubmit, onBack, selectedGoal }) => {
                           animate={{ scale: 1 }}
                           transition={{ type: "spring", stiffness: 200 }}
                         >
-                          <Avatar sx={{ backgroundColor: goalOption.color, width: 32, height: 32 }}>
+                          <Avatar sx={{ backgroundColor: goalOption.color, width: 32, height: 32 }} aria-label={`Selected ${goalOption.title}`}>
                             ✓
                           </Avatar>
                         </motion.div>
@@ -171,18 +172,18 @@ const GoalSelection = ({ onSubmit, onBack, selectedGoal }) => {
                     </Box>
 
                     {/* Description */}
-                    <Typography variant="body2" color="text.secondary" sx={{ mb: 3, flexGrow: 1 }}>
+                    <Typography variant="body2" sx={{ mb: 3, flexGrow: 1, color: '#455A64' }}>
                       {goalOption.description}
                     </Typography>
 
                     {/* Benefits */}
                     <Box sx={{ mb: 3 }}>
-                      <Typography variant="subtitle2" color="primary" gutterBottom>
+                      <Typography variant="subtitle2" sx={{ color: '#0D47A1' }} gutterBottom>
                         Key Benefits:
                       </Typography>
                       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
                         {goalOption.benefits.map((benefit, idx) => (
-                          <Typography key={idx} variant="body2" sx={{ display: 'flex', alignItems: 'center' }}>
+                          <Typography key={idx} variant="body2" sx={{ display: 'flex', alignItems: 'center', color: '#455A64' }}>
                             <WaterDrop sx={{ fontSize: '1rem', mr: 1, color: goalOption.color }} />
                             {benefit}
                           </Typography>
@@ -192,10 +193,11 @@ const GoalSelection = ({ onSubmit, onBack, selectedGoal }) => {
 
                     {/* Best For */}
                     <Alert 
-                      severity="success" 
+                      severity="info" 
                       sx={{ 
-                        backgroundColor: `${goalOption.color}10`,
-                        border: `1px solid ${goalOption.color}30`
+                        backgroundColor: `${goalOption.color}12`,
+                        border: `1px solid ${goalOption.color}33`,
+                        color: '#0D47A1'
                       }}
                     >
                       <Typography variant="body2">
@@ -207,12 +209,12 @@ const GoalSelection = ({ onSubmit, onBack, selectedGoal }) => {
                     <Box sx={{ 
                       mt: 2, 
                       p: 2, 
-                      background: 'linear-gradient(135deg, #E3F2FD 0%, #E8F5E8 100%)', 
-                      borderRadius: 3,
+                      background: 'linear-gradient(135deg, #F5FAFF 0%, #EAF4FF 100%)', 
+                      borderRadius: 2,
                       border: `2px solid ${goalOption.color}`
                     }}>
-                      <Typography variant="body2" color="text.secondary" align="center">
-                        <WaterDrop sx={{ fontSize: 16, mr: 1, verticalAlign: 'middle' }} />
+                      <Typography variant="body2" align="center" sx={{ color: '#01579B' }}>
+                        <WaterDrop sx={{ fontSize: 16, mr: 1, verticalAlign: 'middle', color: '#0288D1' }} />
                         <strong>AR Demo:</strong> {goalOption.arDemo}
                       </Typography>
                     </Box>
@@ -231,35 +233,35 @@ const GoalSelection = ({ onSubmit, onBack, selectedGoal }) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.5 }}
         >
-          <Card elevation={3} sx={{ mt: 4, background: 'linear-gradient(135deg, #E3F2FD 0%, #E8F5E8 100%)', borderRadius: 3, border: '2px solid #00ACC1' }}>
+          <Card elevation={3} sx={{ mt: 4, background: 'linear-gradient(135deg, #F5FAFF 0%, #EAF4FF 100%)', borderRadius: 2, border: '2px solid #00ACC1' }}>
             <CardContent>
               <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 2 }}>
-                <WaterDrop sx={{ fontSize: 24, color: 'primary.main', mr: 1 }} />
-                <Typography variant="h6" color="primary" sx={{ fontWeight: 600 }}>
+                <WaterDrop sx={{ fontSize: 24, color: '#0D47A1', mr: 1 }} />
+                <Typography variant="h6" sx={{ fontWeight: 600, color: '#0D47A1' }}>
                   Quick Comparison
                 </Typography>
               </Box>
               <Grid container spacing={2}>
                 <Grid item xs={12} sm={4}>
                   <Box sx={{ textAlign: 'center' }}>
-                    <Typography variant="subtitle2" color="text.secondary">Space Required</Typography>
-                    <Typography variant="h6" color="primary">
+                    <Typography variant="subtitle2" sx={{ color: '#455A64' }}>Space Required</Typography>
+                    <Typography variant="h6" sx={{ color: '#01579B' }}>
                       {goal === 'storage' ? 'Rooftop Only' : 'Ground Space'}
                     </Typography>
                   </Box>
                 </Grid>
                 <Grid item xs={12} sm={4}>
                   <Box sx={{ textAlign: 'center' }}>
-                    <Typography variant="subtitle2" color="text.secondary">Water Access</Typography>
-                    <Typography variant="h6" color="primary">
+                    <Typography variant="subtitle2" sx={{ color: '#455A64' }}>Water Access</Typography>
+                    <Typography variant="h6" sx={{ color: '#01579B' }}>
                       {goal === 'storage' ? 'Immediate' : 'Long-term'}
                     </Typography>
                   </Box>
                 </Grid>
                 <Grid item xs={12} sm={4}>
                   <Box sx={{ textAlign: 'center' }}>
-                    <Typography variant="subtitle2" color="text.secondary">Community Impact</Typography>
-                    <Typography variant="h6" color="primary">
+                    <Typography variant="subtitle2" sx={{ color: '#455A64' }}>Community Impact</Typography>
+                    <Typography variant="h6" sx={{ color: '#01579B' }}>
                       {goal === 'storage' ? 'Individual' : 'Community-wide'}
                     </Typography>
                   </Box>
@@ -277,6 +279,14 @@ const GoalSelection = ({ onSubmit, onBack, selectedGoal }) => {
           onClick={onBack}
           startIcon={<ArrowBack />}
           size="large"
+          sx={{
+            borderColor: '#0288D1',
+            color: '#0288D1',
+            '&:hover': {
+              borderColor: '#01579B',
+              backgroundColor: 'rgba(2, 136, 209, 0.1)'
+            }
+          }}
         >
           Back to Location
         </Button>
@@ -289,7 +299,10 @@ const GoalSelection = ({ onSubmit, onBack, selectedGoal }) => {
           disabled={!goal}
           sx={{
             background: goal ? `linear-gradient(45deg, ${goals.find(g => g.id === goal)?.color}, ${goals.find(g => g.id === goal)?.color}80)` : undefined,
-            px: 4
+            px: 4,
+            '&:hover': {
+              background: goal ? `linear-gradient(45deg, ${goals.find(g => g.id === goal)?.color}, ${goals.find(g => g.id === goal)?.color})` : undefined,
+            }
           }}
         >
           Continue to Property Details

@@ -221,10 +221,10 @@ const ResultsDisplay = ({ results, formData, onReset }) => {
           sx={{
             mb: 3,
             border: '3px solid',
-            borderColor: results.feasibility === 'Feasible' ? '#4caf50' : '#ff9800',
+            borderColor: results.feasibility === 'Feasible' ? '#00ACC1' : '#42A5F5',
             background: results.feasibility === 'Feasible'
-              ? 'linear-gradient(135deg, #e8f5e8 0%, #f1f8e9 100%)'
-              : 'linear-gradient(135deg, #fff3e0 0%, #fce4ec 100%)',
+              ? 'linear-gradient(135deg, #E3F2FD 0%, #E1F5FE 100%)'
+              : 'linear-gradient(135deg, #E3F2FD 0%, #EAF4FF 100%)',
             position: 'relative',
             overflow: 'visible'
           }}
@@ -271,9 +271,9 @@ const ResultsDisplay = ({ results, formData, onReset }) => {
                 position: 'absolute',
                 top: -20,
                 right: -20,
-                background: 'linear-gradient(45deg, #ff6b6b, #4ecdc4)',
+                background: 'linear-gradient(45deg, #0D47A1, #00ACC1)',
                 '&:hover': {
-                  background: 'linear-gradient(45deg, #ff5252, #26c6da)',
+                  background: 'linear-gradient(45deg, #00ACC1, #42A5F5)',
                   transform: 'scale(1.1)'
                 }
               }}
@@ -293,12 +293,12 @@ const ResultsDisplay = ({ results, formData, onReset }) => {
               className="results-card"
               elevation={4}
               sx={{
-                background: 'linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%)',
-                border: '2px solid #1976d2',
+                background: 'linear-gradient(135deg, #F5FAFF 0%, #EAF4FF 100%)',
+                border: '2px solid #0D47A1',
                 transition: 'all 0.3s ease',
                 '&:hover': {
                   transform: 'translateY(-8px)',
-                  boxShadow: '0 12px 24px rgba(25, 118, 210, 0.2)'
+                  boxShadow: '0 12px 24px rgba(13, 71, 161, 0.2)'
                 }
               }}
             >
@@ -341,12 +341,12 @@ const ResultsDisplay = ({ results, formData, onReset }) => {
               className="results-card"
               elevation={4}
               sx={{
-                background: 'linear-gradient(135deg, #f3e5f5 0%, #e8f5e8 100%)',
-                border: '2px solid #2e7d32',
+                background: 'linear-gradient(135deg, #F5FAFF 0%, #EAF4FF 100%)',
+                border: '2px solid #00ACC1',
                 transition: 'all 0.3s ease',
                 '&:hover': {
                   transform: 'translateY(-8px)',
-                  boxShadow: '0 12px 24px rgba(46, 125, 50, 0.2)'
+                  boxShadow: '0 12px 24px rgba(0, 172, 193, 0.2)'
                 }
               }}
             >
@@ -801,4 +801,4 @@ const ResultsDisplay = ({ results, formData, onReset }) => {
   );
 };
 
-export default ResultsDisplay;
+export default ResultsDisplay; 

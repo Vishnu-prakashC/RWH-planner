@@ -69,7 +69,7 @@ const SpaceInput = ({ onSubmit, onBack, loading, initialData, goal }) => {
       recommendation = 'Recharge Shaft or Storage Tank';
       suitability = 'limited';
       icon = '🔹';
-      color = '#ff9800';
+      color = '#00ACC1';
     } else if (aspectRatio > 3) {
       spaceType = 'Long & Narrow Space';
       recommendation = 'Recharge Trench';
@@ -112,10 +112,10 @@ const SpaceInput = ({ onSubmit, onBack, loading, initialData, goal }) => {
 
   const getSuitabilityColor = (suitability) => {
     switch (suitability) {
-      case 'excellent': return '#4caf50';
-      case 'good': return '#8bc34a';
-      case 'moderate': return '#ff9800';
-      case 'limited': return '#f44336';
+      case 'excellent': return '#0D47A1';
+      case 'good': return '#42A5F5';
+      case 'moderate': return '#00ACC1';
+      case 'limited': return '#00ACC1';
       default: return '#9e9e9e';
     }
   };
